@@ -2689,7 +2689,8 @@ Int StrIODecInit(CWMImageStrCodec* pSC)
 
     attachISRead(pSC->pIOHeader, pSC->WMISCP.pWStream, pSC);
 
-    readIndexTable(pSC);
+    if (readIndexTable(pSC) != ICERR_OK)
+        return ICERR_ERROR;
 
     if(pSC->WMISCP.bVerbose){
         U32 i, j;
