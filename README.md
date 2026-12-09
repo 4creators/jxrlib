@@ -19,8 +19,9 @@ all the most common formats.
 > [!note]
 > Versions are tagged on Git only after OSS-Fuzz has confirmed that the issue has been resolved.
 
-- V1.4.8; 2026/12/04
+- V1.4.8; 2026/12/09
   - Check `readIndexTable()` return value in `StrIODecInit`
+  - Fix NULL read in `StrIODecTerm` when `ImageStrDecInit` fails early
 - V1.4.7; 2026/11/12
   - Fix huge memory allocation for an oversized planar alpha plane in `WMPhotoValidate`
   - Reject plane size claims beyond 2^28 per side in `ReadWMIHeader`
