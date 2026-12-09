@@ -2750,6 +2750,9 @@ Int StrIODecInit(CWMImageStrCodec* pSC)
 
 Int StrIODecTerm(CWMImageStrCodec* pSC)
 {
+    if(pSC == NULL)
+        return 0;
+
     detachISRead(pSC, pSC->pIOHeader);
 
     if(pSC->m_ppBitIO != NULL)

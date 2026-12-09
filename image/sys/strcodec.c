@@ -1135,8 +1135,13 @@ ERR readIS(CWMImageStrCodec* pSC, BitIOInfo* pIO)
 ERR detachISRead(CWMImageStrCodec* pSC, BitIOInfo* pIO)
 {
     ERR err = WMP_errSuccess;
+    if (pSC == NULL || pIO == NULL)
+        goto Cleanup;
 
     struct WMPStream* pWS = pIO->pWS;
+    if (pWS == NULL) // unattached IO -> no-op
+        goto Cleanup;
+
     size_t cbRemain = 0;
 
     // we can ONLY detach IStream at byte boundary
